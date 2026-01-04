@@ -1,0 +1,1 @@
+{"rustc":4758242423518056681,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[15819390472507700847,"build_script_build",false,10109344589219128364]],"local":[{"RerunIfChanged":{"output":"release/build/oid-registry-279cc9ea5c6bf75d/output","paths":["assets/oid_db.txt"]}}],"rustflags":[],"config":0,"compile_kind":0}

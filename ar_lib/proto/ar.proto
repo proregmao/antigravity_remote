@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package ar_proto;
+
+// 全局消息封装
+message ArMessage {
+    oneof msg {
+        RegisterRequest register_req = 1;
+        RegisterResponse register_res = 2;
+        TtyData tty_data = 3;
+        TtyResize tty_resize = 4;
+        Heartbeat heartbeat = 5;
+        FileRequest file_req = 6;
+        FileResponse file_res = 7;
+        WebRtcSignal webrtc_signal = 8;
+    }
+}
+
+// WebRTC 信令
+message WebRtcSignal {
+    string stream_id = 1;
+    string data = 2; // JSON 格式的信令数据 (SDP 或 ICE Candidate)
+}
+
+// 连接类型
+enum ConnectionType {
+    CONTROL = 0;
+    DATA = 1;
+}
+
+// 客户端注册请求
+message RegisterRequest {
+    string device_id = 1;
+    string hostname = 2;
+    string public_key = 3;
+    bytes signature = 4;
+    ConnectionType connection_type = 5;
+}
+
+// 注册响应
+message RegisterResponse {
+    bool success = 1;
+    string error_msg = 2;
+}
+
+// 终端数据传输 (双向)
+message TtyData {
+    string stream_id = 1;
+    bytes data = 2;
+}
+
+// 窗口尺寸同步 (Server -> Client)
+message TtyResize {
+    string stream_id = 1;
+    uint32 cols = 2;
+    uint32 rows = 3;
+}
+
+// 心跳包
+message Heartbeat {
+    uint32 uptime = 1;
+}
+
+// 文件操作请求
+message FileRequest {
+    string stream_id = 1;
+    enum Type {
+        LIST = 0;
+        READ = 1;
+        WRITE = 2;
+        REMOVE = 3;
+    }
+    Type type = 2;
+    string path = 3;
+    bytes data = 4; // 用于 WRITE
+    uint64 offset = 5; // 用于分块写入的偏移量
+}
+
+// 文件操作响应
+message FileResponse {
+    string stream_id = 1;
+    bool success = 2;
+    string error_msg = 3;
+    repeated FileStat files = 4; // 用于 LIST
+    bytes data = 5; // 用于 READ
+    bool eof = 6;
+}
+
+message FileStat {
+    string name = 1;
+    bool is_dir = 2;
+    uint64 size = 3;
+    uint64 mtime = 4;
+}

@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "ar_lib",
+    "ar_server",
+    "ar_client",
+]
+
+[profile.release]
+opt-level = 'z'     # 优化体积
+lto = true          # 启用链接时优化
+codegen-units = 1   # 牺牲构建速度换取体积
+panic = 'abort'     # 移除异常展开逻辑
+strip = true        # 自动剥离符号信息

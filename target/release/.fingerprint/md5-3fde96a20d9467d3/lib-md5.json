@@ -1,0 +1,1 @@
+{"rustc":4758242423518056681,"features":"[\"default\", \"std\"]","declared_features":"[\"default\", \"std\"]","target":6337943835233403857,"profile":144525733998112618,"path":2290777781917305588,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release/.fingerprint/md5-3fde96a20d9467d3/dep-lib-md5","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}
